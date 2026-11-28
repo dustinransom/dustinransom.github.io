@@ -1,0 +1,64 @@
+/* Palette and type shared with silenceofthedrams.com */
+:root {
+  --bg: #faf7f2; --ink: #1f1a16; --muted: #7a6f65; --line: #e6ded3;
+  --amber: #a5621f; --amber-dark: #7d4714;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --max-width: 860px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--amber-dark); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+h1, h2, h3, .wordmark { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
+
+.site-header { display: flex; justify-content: space-between; align-items: center;
+  max-width: var(--max-width); margin: 0 auto; padding: 1.25rem; border-bottom: 1px solid var(--line); }
+.brand { line-height: 1.1; }
+.wordmark { display: block; font-size: 1.5rem; text-decoration: none; color: var(--ink); }
+.tagline { margin: .2rem 0 0; font-size: .85rem; color: var(--muted); font-style: italic; }
+.site-header nav a { margin-left: 1.25rem; text-decoration: none; font-size: .95rem; }
+
+main { max-width: var(--max-width); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+.hero { text-align: center; padding: 3rem 0 1rem; }
+.hero h1 { font-size: 3.4rem; margin: .2rem 0 1rem; }
+.hero p { color: var(--muted); font-size: 1.15rem; max-width: 52ch; margin: 0 auto; }
+
+section { margin-top: 3rem; }
+section h2 { font-size: 1.7rem; margin: 0 0 .3rem; }
+.section-intro { color: var(--muted); font-size: .95rem; margin: 0 0 1.25rem; }
+.about p { max-width: 62ch; margin: 0 0 1rem; }
+
+/* Log entries: same row style as the whisky site's "recent" list */
+#log-entries { border-top: 1px solid var(--line); }
+.entry { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.entry-date { display: block; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; color: var(--muted); }
+.entry h3 { font-size: 1.45rem; margin: .15rem 0 .35rem; }
+.entry p { color: var(--muted); margin: 0 0 .5rem; max-width: 62ch; }
+.entry .learned { font-size: .95rem; color: var(--ink); background: #fff; border: 1px solid var(--line);
+  border-left: 3px solid var(--amber); border-radius: 4px; padding: .6rem .9rem; margin: .75rem 0; max-width: 62ch; }
+.entry .learned strong { font-weight: 500; }
+.entry a.repo-link { font-size: .9rem; text-decoration: none; }
+.entry a.repo-link:hover { text-decoration: underline; }
+.log-status { color: var(--muted); font-size: .95rem; padding-top: 1rem; }
+
+.site-footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem; border-top: 1px solid var(--line); }
+.site-footer p { margin: 0 0 .5rem; }
+.links { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; }
+.euler { display: inline-block; margin-top: 1.25rem; }
+.euler img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .site-header nav a { margin-left: 0; margin-right: 1.1rem; }
+  .hero h1 { font-size: 2.5rem; }
+}
+
+/* Nav: highlight the current page */
+.site-header nav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+
+/* Page heading for inner pages (e.g. /projects/) */
+.page-title { padding: 2rem 0 0; }
+.page-title h1 { font-size: 2.8rem; margin: 0 0 .5rem; }
+.page-title p { color: var(--muted); max-width: 62ch; margin: 0; }
