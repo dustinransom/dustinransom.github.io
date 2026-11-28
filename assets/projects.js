@@ -25,6 +25,15 @@ const HIDDEN_REPOS = new Set([
 // ---------------------------------------------------------------
 const NOTE_FILENAME = "NOTE.txt";
 
+// ---------------------------------------------------------------
+// OPTIONAL display names. By default a repo's title is built from
+// its name ("my-cool-app" -> "My Cool App"). Add an entry here
+// (repo name in lowercase -> title) to override that.
+// ---------------------------------------------------------------
+const DISPLAY_NAMES = {
+  "silenceofthedrams": "Silence of the Drams"
+};
+
 function escapeHtml(str) {
   return str.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
@@ -54,7 +63,7 @@ async function fetchNote(repo) {
 }
 
 function renderEntry(repo, note) {
-  const title = titleCaseFromRepoName(repo.name);
+  const title = DISPLAY_NAMES[repo.name.toLowerCase()] || titleCaseFromRepoName(repo.name);
   const date = formatMonthYear(repo.created_at);
   const description = repo.description
     ? escapeHtml(repo.description)
