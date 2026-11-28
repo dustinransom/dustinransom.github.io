@@ -6,198 +6,82 @@
 <title>Dustin Ransom</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Palette and type shared with silenceofthedrams.com */
   :root {
-    --bg: #FAFAF8;
-    --text: #1E1E1B;
-    --text-soft: #6B6B63;
-    --accent: #3C5A54;
-    --line: #DEDCD2;
-    --max-width: 640px;
+    --bg: #faf7f2; --ink: #1f1a16; --muted: #7a6f65; --line: #e6ded3;
+    --amber: #a5621f; --amber-dark: #7d4714;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+    --max-width: 860px;
   }
-
   * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--amber-dark); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  h1, h2, h3, .wordmark { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
+  .site-header { display: flex; justify-content: space-between; align-items: center;
+    max-width: var(--max-width); margin: 0 auto; padding: 1.25rem; border-bottom: 1px solid var(--line); }
+  .brand { line-height: 1.1; }
+  .wordmark { display: block; font-size: 1.5rem; text-decoration: none; color: var(--ink); }
+  .tagline { margin: .2rem 0 0; font-size: .85rem; color: var(--muted); font-style: italic; }
+  .site-header nav a { margin-left: 1.25rem; text-decoration: none; font-size: .95rem; }
 
-  a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-underline-offset: 3px;
-  }
+  main { max-width: var(--max-width); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 
-  a:hover { text-decoration-color: var(--accent); }
+  .hero { text-align: center; padding: 3rem 0 1rem; }
+  .hero h1 { font-size: 3.4rem; margin: .2rem 0 1rem; }
+  .hero p { color: var(--muted); font-size: 1.15rem; max-width: 52ch; margin: 0 auto; }
 
-  a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
+  section { margin-top: 3rem; }
+  section h2 { font-size: 1.7rem; margin: 0 0 .3rem; }
+  .section-intro { color: var(--muted); font-size: .95rem; margin: 0 0 1.25rem; }
+  .about p { max-width: 62ch; margin: 0 0 1rem; }
 
-  .wrap {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 24px;
-  }
+  /* Log entries: same row style as the whisky site's "recent" list */
+  #log-entries { border-top: 1px solid var(--line); }
+  .entry { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .entry-date { display: block; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; color: var(--muted); }
+  .entry h3 { font-size: 1.45rem; margin: .15rem 0 .35rem; }
+  .entry p { color: var(--muted); margin: 0 0 .5rem; max-width: 62ch; }
+  .entry .learned { font-size: .95rem; color: var(--ink); background: #fff; border: 1px solid var(--line);
+    border-left: 3px solid var(--amber); border-radius: 4px; padding: .6rem .9rem; margin: .75rem 0; max-width: 62ch; }
+  .entry .learned strong { font-weight: 500; }
+  .entry a.repo-link { font-size: .9rem; text-decoration: none; }
+  .entry a.repo-link:hover { text-decoration: underline; }
+  .log-status { color: var(--muted); font-size: .95rem; padding-top: 1rem; }
 
-  header.site {
-    padding: 48px 0 0;
-  }
+  .site-footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem; border-top: 1px solid var(--line); }
+  .site-footer p { margin: 0 0 .5rem; }
+  .links { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; }
+  .euler { display: inline-block; margin-top: 1.25rem; }
+  .euler img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
 
-  nav.site {
-    display: flex;
-    gap: 24px;
-    padding-bottom: 64px;
-  }
-
-  nav.site a {
-    font-size: 15px;
-    color: var(--text-soft);
-    text-decoration: none;
-  }
-
-  nav.site a:hover { color: var(--accent); }
-
-  .hero {
-    padding-bottom: 56px;
-  }
-
-  .hero h1 {
-    font-family: "Source Serif 4", Georgia, serif;
-    font-weight: 600;
-    font-size: 42px;
-    line-height: 1.2;
-    margin: 0 0 16px;
-  }
-
-  .hero p {
-    font-size: 19px;
-    color: var(--text-soft);
-    max-width: 52ch;
-    margin: 0;
-  }
-
-  section {
-    padding: 56px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  section h2 {
-    font-family: "Source Serif 4", Georgia, serif;
-    font-weight: 600;
-    font-size: 24px;
-    margin: 0 0 8px;
-  }
-
-  section > .section-intro {
-    color: var(--text-soft);
-    font-size: 15px;
-    margin: 0 0 32px;
-  }
-
-  .about p {
-    max-width: 60ch;
-    margin: 0 0 16px;
-  }
-  .about p:last-child { margin-bottom: 0; }
-
-  /* Feed / log entries */
-  .entry {
-    padding: 28px 0;
-  }
-
-  .entry + .entry {
-    border-top: 1px solid var(--line);
-  }
-
-  .entry-date {
-    display: block;
-    font-size: 13px;
-    letter-spacing: 0.03em;
-    color: var(--text-soft);
-    margin-bottom: 6px;
-  }
-
-  .entry h3 {
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0 0 8px;
-  }
-
-  .entry p {
-    color: var(--text-soft);
-    margin: 0 0 8px;
-    max-width: 56ch;
-  }
-
-  .entry .learned {
-    font-size: 15px;
-    color: var(--text);
-    background: #F1F0EA;
-    border-left: 2px solid var(--accent);
-    padding: 8px 12px;
-    margin: 12px 0;
-    max-width: 54ch;
-  }
-
-  .entry .learned strong {
-    font-weight: 600;
-  }
-
-  .entry a.repo-link {
-    font-size: 15px;
-  }
-
-  .log-status {
-    color: var(--text-soft);
-    font-size: 15px;
-  }
-
-  footer.site {
-    padding: 56px 0 72px;
-    border-top: 1px solid var(--line);
-  }
-
-  footer.site p {
-    color: var(--text-soft);
-    margin: 0 0 12px;
-  }
-
-  .links {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  @media (max-width: 480px) {
-    .hero h1 { font-size: 34px; }
-    section { padding: 40px 0; }
+  @media (max-width: 600px) {
+    .site-header { flex-direction: column; align-items: flex-start; gap: .6rem; }
+    .site-header nav a { margin-left: 0; margin-right: 1.1rem; }
+    .hero h1 { font-size: 2.5rem; }
   }
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<header class="site-header">
+  <div class="brand">
+    <a class="wordmark" href="/">Dustin Ransom</a>
+    <p class="tagline">An exploration log. Mostly code.</p>
+  </div>
+  <nav>
+    <a href="#log">Log</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <header class="site">
-    <nav class="site">
-      <a href="#log">Log</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <section class="hero" style="border-top: none; padding-top: 0;">
+<main>
+  <section class="hero">
     <h1>Dustin Ransom</h1>
     <p>I'm learning to code for the fun of it, sharpening my skills project by project while I figure out where I want to take it. This is where I'm keeping a record of that.</p>
   </section>
@@ -215,21 +99,21 @@
     <div class="about">
       <p>I'm exploring programming on my own time &mdash; partly to sharpen skills I already have, partly to see what I actually enjoy building. No fixed specialty yet, and that's fine for now.</p>
       <p>This site is a running log of that exploration rather than a finished portfolio. Expect it to change as I do.</p>
+      <p>When I'm not coding, I review Scotch at <a href="https://silenceofthedrams.com">The Silence of the Drams</a>.</p>
     </div>
   </section>
+</main>
 
-  <footer class="site" id="contact">
-    <p>Want to get in touch or see more?</p>
-    <div class="links">
-      <a href="https://github.com/dustinransom">GitHub</a>
-      <a href="mailto:you@example.com">Email</a>
-    </div>
-    <a href="https://projecteuler.net/progress=5space" target="_blank" rel="noopener" style="display: inline-block; margin-top: 20px;">
-      <img src="https://projecteuler.net/profile/5space.png" alt="5space's Project Euler progress" style="max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px;">
-    </a>
-  </footer>
-
-</div>
+<footer class="site-footer" id="contact">
+  <p>Want to get in touch or see more?</p>
+  <div class="links">
+    <a href="https://github.com/dustinransom">GitHub</a>
+    <a href="mailto:you@example.com">Email</a>
+  </div>
+  <a class="euler" href="https://projecteuler.net/progress=5space" target="_blank" rel="noopener">
+    <img src="https://projecteuler.net/profile/5space.png" alt="5space's Project Euler progress">
+  </a>
+</footer>
 
 <script>
   // ---------------------------------------------------------------
